@@ -1,3 +1,10 @@
+
+    <a href = "Parametre.php" > Parametre </a>
+</body>
+
+
+
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -56,6 +63,10 @@
             border-radius: 10px;
             overflow: hidden;
             
+        }
+
+        nav:hover {
+            background: #A92831;
         }
 
         nav a {
@@ -157,20 +168,4 @@
 </html>
 
 
-<html>
-<?php
-        if(array_key_exists('button1', $_POST)) {
-            button1();
-        }
-        function button1() {
-            echo "";
-        }
-    ?>
 
-    <form method="post">
-        <input type="submit" name="button1"
-                class="button" value="Button1" />
-    </form>
-</body>
-
-</html>

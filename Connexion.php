@@ -12,7 +12,7 @@ if (isset($_POST['nom']) && isset($_POST['mot_de_passe'])) {
 
     $nom = $_POST['nom'];
     $mot_de_passe = $_POST['mot_de_passe'];
-
+    $_SESSION['mot_de_passe'] = $mot_de_passe;
 
 	$requ = mysqli_prepare($conn, "SELECT nom FROM equipe_esport WHERE mot_de_passe = '$mot_de_passe' AND nom = '$nom'");
 
@@ -28,7 +28,6 @@ if (isset($_POST['nom']) && isset($_POST['mot_de_passe'])) {
 
         mysqli_close($conn);
 
-    
         header("Location: Acuueil.php");
 
         exit();
@@ -137,6 +136,22 @@ if (isset($_POST['nom']) && isset($_POST['mot_de_passe'])) {
             width : 100%;
             border-radius : 5px;
         }
+        .boutons {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding-bottom: 50px;
+            width: 86%;
+            padding-left: 135px;
+        }  
+
+        .bouton:hover {
+            background: #A92831;
+        }
+
+        input { 
+            border: 2px solid #000000;
+        }
     </style>
 
 </head>
@@ -148,7 +163,7 @@ if (isset($_POST['nom']) && isset($_POST['mot_de_passe'])) {
     <form method="post" action="Connexion.php">
 
         <div class="">
-            <label for="nom">Identifiant :</label>
+            <label for="nom">Nom du club :</label>
             <input type="text" id="nom" name="nom" required>
         </div>
 
