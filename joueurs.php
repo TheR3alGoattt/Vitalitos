@@ -24,34 +24,31 @@
   </style>
 </head>
 <body>
-  <div class="table-auto" role="region" aria-label="Employee directory" tabindex="0">
-    <table>
-      <thead>
-        <tr><th scope="col">Name</th><th scope="col">Age</th><th scope="col">Country</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>John Doe</td><td>30</td><td>USA</td></tr>
-        <tr><td>Jane Smith</td><td>25</td><td>Canada</td></tr>
-        <tr><td>Sam Wilson</td><td>28</td><td>UK</td></tr>
-        <tr><td>Emily Johnson</td><td>35</td><td>Australia</td></tr>
-        <tr><td>Michael Brown</td><td>40</td><td>Germany</td></tr>
-        <tr><td>Linda Davis</td><td>22</td><td>France</td></tr>
-        <tr><td>James Garcia</td><td>29</td><td>Spain</td></tr>
-        <tr><td>Patricia Martinez</td><td>31</td><td>Mexico</td></tr>
-        <tr><td>Robert Wilson</td><td>38</td><td>Italy</td></tr>
-        <tr><td>Jessica Lee</td><td>27</td><td>Netherlands</td></tr>
-        <tr><td>John Doe</td><td>30</td><td>USA</td></tr>
-        <tr><td>Jane Smith</td><td>25</td><td>Canada</td></tr>
-        <tr><td>Sam Wilson</td><td>28</td><td>UK</td></tr>
-        <tr><td>Emily Johnson</td><td>35</td><td>Australia</td></tr>
-        <tr><td>Michael Brown</td><td>40</td><td>Germany</td></tr>
-        <tr><td>Linda Davis</td><td>22</td><td>France</td></tr>
-        <tr><td>James Garcia</td><td>29</td><td>Spain</td></tr>
-        <tr><td>Patricia Martinez</td><td>31</td><td>Mexico</td></tr>
-        <tr><td>Robert Wilson</td><td>38</td><td>Italy</td></tr>
-        <tr><td>Jessica Lee</td><td>27</td><td>Netherlands</td></tr>
-      </tbody>
-    </table>
-  </div>
 </body>
 </html>
+<?php 
+session_start();
+$servername = 'localhost';
+$username = "VitalitosGioDyl";
+$password = "VitalitosGioDyl";
+$database = "Vitalitos";
+
+$conn = mysqli_connect($servername, $username, $password, $database);
+
+// $requ = mysqli_query($conn, "SELECT COUNT(*)as nb_joueurs FROM Joueurs ");
+
+// $nb_joueurs = mysqli_fetch_assoc($requ);
+
+// echo $nb_joueurs ["nb_joueurs"];
+?>
+<ul>
+<?php
+$requ2 = mysqli_query($conn, "SELECT Pseudo FROM Joueurs");
+for ($i=0; $i < mysqli_num_rows($requ2) ; $i++) { 
+  $joueur = mysqli_fetch_assoc($requ2);
+  echo "<li>" . $joueur["Pseudo"] . "</li>";
+}
+mysqli_close($conn);
+
+?>
+</ul>

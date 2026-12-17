@@ -60,7 +60,7 @@
             object-fit: contain;
             border-radius: 15px;
 
-        }< 
+        }
 
         .boutons {
             display: flex;
@@ -83,7 +83,7 @@
             border: 1px solid #555;
             border-radius: 15px;
             border: 2px solid #000000;
-        }   
+        }    
 
         .bouton:hover {
             background: #A92831;

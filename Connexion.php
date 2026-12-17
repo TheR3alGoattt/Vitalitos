@@ -141,9 +141,27 @@ if (isset($_POST['nom']) && isset($_POST['mot_de_passe'])) {
             flex-direction: column;
             gap: 20px;
             padding-bottom: 50px;
+            padding-top: 80px;
             width: 86%;
             padding-left: 135px;
-        }  
+
+        } 
+        .bouton {
+            display: flex;
+            flex-direction: column;
+            padding: 45px;
+            background: #7D0E13;
+            color: #fff;
+            font-size: 22px;
+            font-weight: bold;
+            text-align: center;
+            text-decoration: none;
+            border: 1px solid #555;
+            border-radius: 15px;
+            border: 2px solid #000000;
+            padding-bottom: 50px;
+            width: 100%;
+        }       
 
         .bouton:hover {
             background: #A92831;
@@ -151,6 +169,7 @@ if (isset($_POST['nom']) && isset($_POST['mot_de_passe'])) {
 
         input { 
             border: 2px solid #000000;
+            height: 65px;
         }
     </style>
 
@@ -162,17 +181,16 @@ if (isset($_POST['nom']) && isset($_POST['mot_de_passe'])) {
 
     <form method="post" action="Connexion.php">
 
-        <div class="">
+        <div class="boutons">
             <label for="nom">Nom du club :</label>
             <input type="text" id="nom" name="nom" required>
-        </div>
 
-        <div class="">
             <label for="mot_de_passe">Mot de passe :</label>
             <input type="mot_de_passe" id="mot_de_passe" name="mot_de_passe" required>
+        
+            <button class= "bouton" type="submit">Se connecter</button>
         </div>
 
-        <button type="submit">Se connecter</button>
     </form>
 </div>
 
